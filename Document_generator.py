@@ -1,6 +1,10 @@
 import streamlit as st
 import anthropic
 
+password = st.text_input("Mot de passe", type="password")
+if password != st.secrets["APP_PASSWORD"]:
+    st.stop()
+
 client = anthropic.Anthropic(api_key="sk-ant-...")  # ou via variable d'env
 
 st.title("Générateur de texte Claude")
